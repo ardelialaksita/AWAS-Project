@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <title>Laporan Tugas Akhir Semester - AWAS</title>
+  <style>
+    @page { size: A4; margin: 22mm 18mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #111827;
+      line-height: 1.55;
+      margin: 0;
+      background: #ffffff;
+      font-size: 12.5px;
+    }
+    .cover {
+      height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      page-break-after: always;
+      border: 2px solid #1d4ed8;
+      padding: 40px;
+    }
+    .badge {
+      display: inline-block;
+      margin: 0 auto 18px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-weight: 700;
+      letter-spacing: .04em;
+      font-size: 12px;
+    }
+    h1 { font-size: 30px; line-height: 1.2; margin: 0 0 12px; color: #0f172a; }
+    h2 { font-size: 19px; margin: 26px 0 8px; color: #1d4ed8; border-bottom: 1px solid #dbeafe; padding-bottom: 5px; }
+    h3 { font-size: 15px; margin: 18px 0 6px; color: #0f172a; }
+    p { margin: 6px 0 10px; }
+    .subtitle { font-size: 16px; color: #475569; margin-bottom: 28px; }
+    .meta { margin: 28px auto 0; width: 75%; text-align: left; border-collapse: collapse; }
+    .meta td { padding: 7px 9px; border-bottom: 1px solid #e5e7eb; }
+    .meta td:first-child { width: 36%; font-weight: 700; color: #334155; }
+    .toc { page-break-after: always; }
+    .toc ol { padding-left: 20px; }
+    .toc li { margin: 7px 0; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; }
+    th, td { border: 1px solid #d1d5db; padding: 8px; vertical-align: top; }
+    th { background: #eff6ff; color: #1e3a8a; text-align: left; }
+    .note { background: #f8fafc; border-left: 4px solid #2563eb; padding: 10px 12px; margin: 12px 0; }
+    .success { background: #f0fdf4; border-left-color: #16a34a; }
+    .warning { background: #fffbeb; border-left-color: #f59e0b; }
+    .diagram {
+      font-family: "Courier New", monospace;
+      white-space: pre-wrap;
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 14px;
+      border-radius: 8px;
+      margin: 12px 0 16px;
+      font-size: 11px;
+      line-height: 1.45;
+    }
+    code { background: #f1f5f9; padding: 1px 4px; border-radius: 4px; color: #0f172a; }
+    ul, ol { margin-top: 6px; padding-left: 20px; }
+    li { margin: 4px 0; }
+    .page-break { page-break-before: always; }
+    .footer-note { margin-top: 24px; font-size: 11px; color: #64748b; text-align: center; }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <div class="badge">LAPORAN TUGAS AKHIR SEMESTER</div>
+    <h1>AWAS<br />Awasi Wajah Alun-alun Sekitar</h1>
+    <p class="subtitle">Sistem Identifikasi dan Pelaporan Juru Parkir Berbasis Face Recognition</p>
+    <table class="meta">
+      <tr><td>Nama Proyek</td><td>AWAS - Sistem Identifikasi Juru Parkir</td></tr>
+      <tr><td>Platform</td><td>Web Application</td></tr>
+      <tr><td>Frontend</td><td>React, TypeScript, Vite, Tailwind CSS</td></tr>
+      <tr><td>Backend</td><td>FastAPI, PostgreSQL, InsightFace</td></tr>
+      <tr><td>Deployment</td><td>Vercel, VPS, Ngrok</td></tr>
+      <tr><td>Tanggal</td><td>17 Juni 2026</td></tr>
+    </table>
+    <p class="footer-note">Dokumen ini menjelaskan rancangan sistem, flow, arsitektur, teknologi, implementasi, dan hasil pengujian proyek.</p>
+  </section>
+
+  <section class="toc">
+    <h2>Daftar Isi</h2>
+    <ol>
+      <li>Pendahuluan</li>
+      <li>Tujuan dan Manfaat Sistem</li>
+      <li>Ruang Lingkup</li>
+      <li>Fitur Utama</li>
+      <li>Tech Stack</li>
+      <li>Arsitektur Sistem</li>
+      <li>Flow Sistem</li>
+      <li>Desain Database</li>
+      <li>API dan Modul Backend</li>
+      <li>AI Face Recognition</li>
+      <li>Frontend dan Dashboard</li>
+      <li>Deployment</li>
+      <li>Pengujian</li>
+      <li>Kendala dan Solusi</li>
+      <li>Kesimpulan dan Pengembangan Lanjutan</li>
+    </ol>
+  </section>
+
+  <h2>1. Pendahuluan</h2>
+  <p>
+    AWAS (Awasi Wajah Alun-alun Sekitar) adalah aplikasi web yang dibuat untuk membantu proses identifikasi juru parkir resmi dan pelaporan indikasi parkir ilegal di area publik. Sistem ini menggunakan teknologi pengenalan wajah untuk mencocokkan wajah yang dipindai dengan data juru parkir yang telah terdaftar di database.
+  </p>
+  <p>
+    Proyek ini dikembangkan sebagai tugas akhir semester dengan fokus pada integrasi frontend, backend, database, penyimpanan file, dashboard monitoring, dan layanan AI berbasis face recognition.
+  </p>
+
+  <h2>2. Tujuan dan Manfaat Sistem</h2>
+  <h3>Tujuan</h3>
+  <ul>
+    <li>Membuat sistem web untuk memverifikasi legalitas juru parkir melalui scan wajah.</li>
+    <li>Menyediakan dashboard admin untuk monitoring aktivitas scan dan laporan.</li>
+    <li>Menyimpan arsip foto hasil scan untuk laporan yang dikirim masyarakat.</li>
+    <li>Mengelola data juru parkir, area, aktivitas scan, dan laporan secara terpusat.</li>
+  </ul>
+  <h3>Manfaat</h3>
+  <ul>
+    <li>Membantu petugas melakukan verifikasi juru parkir secara cepat.</li>
+    <li>Meningkatkan transparansi data juru parkir resmi.</li>
+    <li>Memudahkan masyarakat mengirim laporan ketika ditemukan juru parkir tidak terdaftar.</li>
+    <li>Menyediakan data historis untuk evaluasi dan monitoring.</li>
+  </ul>
+
+  <h2>3. Ruang Lingkup</h2>
+  <table>
+    <tr><th>Bagian</th><th>Cakupan</th></tr>
+    <tr><td>Frontend</td><td>Landing page, fitur scan wajah, form laporan, login admin, dashboard, halaman laporan, aktivitas scan, juru parkir.</td></tr>
+    <tr><td>Backend</td><td>REST API untuk autentikasi, juru parkir, aktivitas scan, laporan, dashboard, notifikasi, dan static file.</td></tr>
+    <tr><td>Database</td><td>PostgreSQL untuk menyimpan user, juru parkir, area, scan, laporan, dan relasi data.</td></tr>
+    <tr><td>AI</td><td>InsightFace untuk deteksi wajah dan embedding 512 dimensi, lalu pencocokan cosine similarity.</td></tr>
+    <tr><td>Deployment</td><td>Frontend di Vercel, backend dan PostgreSQL di VPS, akses publik backend melalui Ngrok.</td></tr>
+  </table>
+
+  <h2>4. Fitur Utama</h2>
+  <table>
+    <tr><th>Fitur</th><th>Deskripsi</th></tr>
+    <tr><td>Scan Wajah</td><td>Pengguna dapat mengambil foto dari kamera atau upload gambar untuk mengecek apakah wajah cocok dengan juru parkir terdaftar.</td></tr>
+    <tr><td>Face Recognition</td><td>Backend memproses gambar menggunakan InsightFace dan membandingkan embedding dengan data wajah tersimpan.</td></tr>
+    <tr><td>Form Laporan</td><td>Jika hasil scan tidak terdaftar, pengguna dapat mengirim laporan berisi nama pelapor, lokasi, deskripsi, dan foto scan.</td></tr>
+    <tr><td>Dashboard Admin</td><td>Menampilkan statistik jumlah scan, juru parkir legal, laporan masuk, peringatan, aktivitas terbaru, dan tren scan bulanan.</td></tr>
+    <tr><td>Manajemen Laporan</td><td>Admin dapat melihat detail laporan, melihat foto hasil scan, dan memperbarui status laporan.</td></tr>
+    <tr><td>Arsip Foto Scan</td><td>Foto scan disimpan pada server dan ditampilkan kembali pada detail laporan.</td></tr>
+    <tr><td>Notifikasi</td><td>Dashboard menampilkan notifikasi laporan masuk untuk admin.</td></tr>
+  </table>
+
+  <h2>5. Tech Stack</h2>
+  <table>
+    <tr><th>Layer</th><th>Teknologi</th><th>Keterangan</th></tr>
+    <tr><td>Frontend</td><td>React 19, TypeScript, Vite 8</td><td>Membangun SPA modern dengan routing dan komponen dashboard.</td></tr>
+    <tr><td>Styling</td><td>Tailwind CSS 4, Lucide React</td><td>Membuat UI responsif dan ikon dashboard.</td></tr>
+    <tr><td>HTTP Client</td><td>Axios</td><td>Komunikasi frontend ke backend API.</td></tr>
+    <tr><td>Backend</td><td>FastAPI, Uvicorn</td><td>REST API, upload file, routing, dan static file serving.</td></tr>
+    <tr><td>Database</td><td>PostgreSQL, SQLAlchemy</td><td>Penyimpanan data relasional.</td></tr>
+    <tr><td>Authentication</td><td>JWT, python-jose, passlib bcrypt</td><td>Login admin dan proteksi halaman dashboard.</td></tr>
+    <tr><td>AI</td><td>InsightFace, ONNX Runtime, OpenCV, NumPy</td><td>Deteksi wajah, ekstraksi embedding, dan pencocokan wajah.</td></tr>
+    <tr><td>Deployment</td><td>Vercel, VPS, Ngrok</td><td>Frontend publik di Vercel, backend di VPS, tunnel HTTPS via Ngrok.</td></tr>
+  </table>
+
+  <h2>6. Arsitektur Sistem</h2>
+  <p>
+    Sistem menggunakan arsitektur client-server. Frontend berjalan sebagai single page application di Vercel. Backend berjalan di VPS menggunakan FastAPI. Database PostgreSQL juga berjalan di VPS. File foto disimpan di direktori server dan diekspos sebagai static file melalui endpoint <code>/photos</code>.
+  </p>
+  <div class="diagram">User Browser
+  |
+  | HTTPS
+  v
+Frontend React di Vercel
+  |
+  | Axios REST API
+  v
+Ngrok Public URL
+  |
+  v
+FastAPI Backend di VPS
+  |-- PostgreSQL Database
+  |-- InsightFace AI Service
+  |-- Static Files: /home/teguh/awas-photos</div>
+
+  <h3>Komponen Arsitektur</h3>
+  <table>
+    <tr><th>Komponen</th><th>Peran</th></tr>
+    <tr><td>React Frontend</td><td>Menampilkan halaman publik, scan, dashboard admin, laporan, dan grafik.</td></tr>
+    <tr><td>FastAPI Backend</td><td>Menerima request API, menjalankan proses AI, menyimpan scan dan laporan.</td></tr>
+    <tr><td>PostgreSQL</td><td>Menyimpan data user, juru parkir, area, scan, laporan, dan status.</td></tr>
+    <tr><td>InsightFace</td><td>Mendeteksi wajah dan menghasilkan face embedding untuk proses matching.</td></tr>
+    <tr><td>Static File Server</td><td>Menyajikan foto profil juru parkir dan foto hasil scan laporan.</td></tr>
+  </table>
+
+  <h2>7. Flow Sistem</h2>
+  <h3>7.1 Flow Scan Wajah</h3>
+  <ol>
+    <li>Pengguna membuka halaman utama dan memilih fitur scan wajah.</li>
+    <li>Pengguna mengambil foto dari kamera atau mengunggah gambar.</li>
+    <li>Frontend mengirim gambar ke endpoint <code>/api/aktivitas-scan/scan-wajah</code>.</li>
+    <li>Backend menyimpan foto scan ke direktori <code>/home/teguh/awas-photos/scans</code>.</li>
+    <li>Backend menjalankan deteksi wajah dan ekstraksi embedding menggunakan InsightFace.</li>
+    <li>Embedding hasil scan dibandingkan dengan embedding wajah juru parkir terdaftar.</li>
+    <li>Backend menyimpan aktivitas scan ke database.</li>
+    <li>Hasil dikembalikan ke frontend: terdaftar atau tidak terdaftar, confidence, nama, area, dan path foto.</li>
+  </ol>
+  <div class="diagram">Kamera/Upload Foto -> Frontend -> FastAPI -> Simpan Foto Scan
+                                      -> InsightFace -> Matching Database
+                                      -> Simpan Aktivitas Scan -> Response Hasil</div>
+
+  <h3>7.2 Flow Laporan</h3>
+  <ol>
+    <li>Jika hasil scan tidak terdaftar, frontend menampilkan form laporan.</li>
+    <li>Pengguna mengisi nama, lokasi, dan deskripsi.</li>
+    <li>Frontend mengirim laporan beserta <code>foto_path</code> dari hasil scan.</li>
+    <li>Backend menyimpan laporan ke tabel <code>laporan</code>.</li>
+    <li>Admin membuka halaman laporan dan melihat detail laporan beserta foto hasil scan.</li>
+    <li>Admin dapat memperbarui status laporan menjadi diproses, selesai, atau ditolak.</li>
+  </ol>
+
+  <h3>7.3 Flow Admin Dashboard</h3>
+  <ol>
+    <li>Admin login menggunakan email dan password.</li>
+    <li>Backend mengembalikan JWT token dan role admin.</li>
+    <li>Frontend menyimpan token pada localStorage.</li>
+    <li>Dashboard mengambil data statistik dari API dashboard.</li>
+    <li>Admin memonitor statistik, tren scan, aktivitas terbaru, notifikasi, dan laporan masuk.</li>
+  </ol>
+
+  <h2>8. Desain Database</h2>
+  <p>Database menggunakan PostgreSQL dengan beberapa tabel utama berikut.</p>
+  <table>
+    <tr><th>Tabel</th><th>Fungsi</th><th>Field Penting</th></tr>
+    <tr><td>users</td><td>Menyimpan akun admin/user.</td><td>id, nama, email, password, role, notif_last_seen</td></tr>
+    <tr><td>area</td><td>Menyimpan data area parkir.</td><td>id, nama_area</td></tr>
+    <tr><td>sub_area</td><td>Sub-area dari area utama.</td><td>id, nama, area_id</td></tr>
+    <tr><td>koordinator</td><td>Data koordinator lapangan.</td><td>id, nama, area_id</td></tr>
+    <tr><td>titik_parkir</td><td>Lokasi/titik parkir.</td><td>id, nama_titik, sub_area_id, alamat</td></tr>
+    <tr><td>juru_parkir</td><td>Data juru parkir resmi.</td><td>id, nama_lengkap, no_ktp, area_id, foto_path, face_encoding, status</td></tr>
+    <tr><td>aktivitas_scan</td><td>Riwayat hasil scan wajah.</td><td>id, juru_parkir_id, hasil, confidence, foto_scan_path, waktu_scan</td></tr>
+    <tr><td>laporan</td><td>Laporan masyarakat/admin.</td><td>id, pelapor_nama, lokasi, deskripsi, foto_path, status, created_at</td></tr>
+  </table>
+  <div class="note">
+    Data yang telah diintegrasikan: 1.641 juru parkir, 50 area, data aktivitas scan, laporan, dan data wajah yang sudah diregistrasi untuk face recognition.
+  </div>
+
+  <h2>9. API dan Modul Backend</h2>
+  <table>
+    <tr><th>Router</th><th>Endpoint Utama</th><th>Fungsi</th></tr>
+    <tr><td>auth</td><td><code>/api/auth/login</code></td><td>Login dan generate JWT.</td></tr>
+    <tr><td>juru_parkir</td><td><code>/api/juru-parkir</code>, <code>/register-wajah</code></td><td>CRUD data juru parkir dan registrasi face encoding.</td></tr>
+    <tr><td>aktivitas_scan</td><td><code>/api/aktivitas-scan/scan-wajah</code></td><td>Upload foto scan, proses AI, simpan aktivitas scan.</td></tr>
+    <tr><td>laporan</td><td><code>/api/laporan</code></td><td>Membuat, membaca, dan update status laporan.</td></tr>
+    <tr><td>dashboard</td><td><code>/api/dashboard/stats</code>, <code>/tren-scan</code></td><td>Statistik dashboard, aktivitas terbaru, tren scan bulanan.</td></tr>
+    <tr><td>notifikasi</td><td><code>/api/notifikasi</code></td><td>Notifikasi laporan baru untuk admin.</td></tr>
+    <tr><td>photos</td><td><code>/photos</code>, <code>/api/photos</code></td><td>Menyajikan foto profil dan foto scan sebagai static file.</td></tr>
+  </table>
+
+  <h2>10. AI Face Recognition</h2>
+  <p>
+    Sistem AI menggunakan InsightFace untuk mendeteksi wajah dan mengekstraksi embedding wajah. Embedding adalah representasi numerik wajah dalam bentuk vektor 512 dimensi. Saat scan dilakukan, embedding wajah hasil scan dibandingkan dengan embedding yang tersimpan di database.
+  </p>
+  <h3>Langkah Pemrosesan AI</h3>
+  <ol>
+    <li>Backend menerima file gambar.</li>
+    <li>Gambar divalidasi sebagai file image.</li>
+    <li>InsightFace mendeteksi wajah pada gambar.</li>
+    <li>Model menghasilkan embedding wajah.</li>
+    <li>Embedding dibandingkan dengan seluruh face encoding juru parkir aktif.</li>
+    <li>Cosine similarity digunakan untuk menentukan kecocokan.</li>
+    <li>Jika confidence melewati threshold, status menjadi <code>terdaftar</code>; jika tidak, <code>tidak_terdaftar</code>.</li>
+  </ol>
+  <div class="note success">
+    Pengujian end-to-end berhasil dilakukan dengan hasil pengenalan wajah yang mencapai confidence tinggi pada data yang sudah diregistrasi.
+  </div>
+
+  <h2>11. Frontend dan Dashboard</h2>
+  <p>
+    Frontend dibangun dengan React dan TypeScript. Routing menggunakan React Router. Komunikasi API menggunakan Axios dengan base URL dari environment variable <code>VITE_API_URL</code>.
+  </p>
+  <h3>Halaman Utama</h3>
+  <ul>
+    <li>Menampilkan informasi sistem AWAS.</li>
+    <li>Menyediakan section scan wajah pada anchor <code>#scan</code>.</li>
+    <li>Menggunakan kamera atau upload gambar untuk proses identifikasi.</li>
+  </ul>
+  <h3>Dashboard Admin</h3>
+  <ul>
+    <li>Statistik total scan hari ini dan perubahan dari kemarin.</li>
+    <li>Jumlah juru parkir legal dan persentase terverifikasi.</li>
+    <li>Total scan tidak terdaftar.</li>
+    <li>Total laporan masuk dan laporan pending.</li>
+    <li>Tren scan per bulan dengan grafik bar dan hover angka.</li>
+    <li>Aktivitas scan terbaru.</li>
+    <li>Peringatan aktif.</li>
+  </ul>
+  <h3>Halaman Laporan</h3>
+  <ul>
+    <li>Menampilkan daftar laporan masuk.</li>
+    <li>Filter status laporan.</li>
+    <li>Detail laporan dalam modal.</li>
+    <li>Menampilkan foto hasil scan dari laporan.</li>
+    <li>Update status laporan.</li>
+  </ul>
+
+  <h2>12. Deployment</h2>
+  <table>
+    <tr><th>Komponen</th><th>Lokasi Deployment</th><th>Keterangan</th></tr>
+    <tr><td>Frontend</td><td>Vercel</td><td>URL produksi: <code>https://awas-pwt.vercel.app</code></td></tr>
+    <tr><td>Backend</td><td>VPS</td><td>FastAPI dijalankan menggunakan Uvicorn.</td></tr>
+    <tr><td>Database</td><td>VPS</td><td>PostgreSQL untuk data aplikasi.</td></tr>
+    <tr><td>Public Backend URL</td><td>Ngrok</td><td>Digunakan untuk expose API backend ke internet.</td></tr>
+    <tr><td>Foto/File</td><td>VPS</td><td>Disimpan di <code>/home/teguh/awas-photos</code>.</td></tr>
+  </table>
+  <h3>Konfigurasi Penting</h3>
+  <ul>
+    <li>Frontend menggunakan environment <code>VITE_API_URL=https://7950-118-99-73-92.ngrok-free.app/api</code>.</li>
+    <li>Backend melakukan mount static file pada path <code>/photos</code>.</li>
+    <li>Foto scan laporan disimpan di <code>/home/teguh/awas-photos/scans</code>.</li>
+    <li>CORS backend mengizinkan origin Vercel.</li>
+  </ul>
+
+  <h2>13. Pengujian</h2>
+  <table>
+    <tr><th>Pengujian</th><th>Hasil</th></tr>
+    <tr><td>Login admin</td><td>Berhasil login menggunakan akun admin dan mengakses dashboard.</td></tr>
+    <tr><td>Scan wajah terdaftar</td><td>Berhasil mengembalikan status terdaftar, nama, area, dan confidence.</td></tr>
+    <tr><td>Scan wajah tidak terdaftar</td><td>Berhasil menampilkan form laporan.</td></tr>
+    <tr><td>Kirim laporan</td><td>Berhasil membuat record laporan dengan foto_path.</td></tr>
+    <tr><td>Detail laporan</td><td>Berhasil menampilkan foto hasil scan setelah URL foto disesuaikan ke backend origin.</td></tr>
+    <tr><td>Dashboard tren scan</td><td>API mengembalikan data bulanan dan frontend menampilkan grafik bar.</td></tr>
+    <tr><td>Static file photo</td><td>Foto scan dapat diakses melalui URL <code>/photos/scans/{filename}.jpg</code>.</td></tr>
+  </table>
+
+  <h2>14. Kendala dan Solusi</h2>
+  <table>
+    <tr><th>Kendala</th><th>Solusi</th></tr>
+    <tr><td>Foto laporan tidak tampil di Vercel</td><td>Path foto relatif <code>/photos/...</code> diarahkan ke domain Vercel. Solusi: membuat helper <code>photoUrl()</code> untuk prepend backend origin.</td></tr>
+    <tr><td>Foto hasil scan awalnya tidak tersimpan</td><td>Endpoint scan diubah agar menyimpan file ke direktori scans dan menyimpan <code>foto_scan_path</code> ke database.</td></tr>
+    <tr><td>Grafik tren awalnya kosong</td><td>Masalah CSS flexbox diperbaiki dengan layout chart yang memiliki tinggi eksplisit dan bar dari bawah.</td></tr>
+    <tr><td>Ngrok free URL dapat berubah</td><td>Frontend environment perlu diperbarui jika URL Ngrok berubah.</td></tr>
+    <tr><td>Sebagian data wajah belum lengkap</td><td>Perlu proses registrasi wajah tambahan untuk juru parkir yang belum memiliki face encoding.</td></tr>
+  </table>
+
+  <h2>15. Kesimpulan</h2>
+  <p>
+    Proyek AWAS berhasil mengintegrasikan aplikasi frontend, backend, database, static file storage, dan AI face recognition dalam satu sistem yang dapat digunakan untuk identifikasi juru parkir dan pelaporan parkir ilegal. Sistem dapat melakukan scan wajah, mencocokkan wajah dengan data juru parkir, menyimpan riwayat scan, membuat laporan, menyimpan foto hasil scan sebagai arsip, dan menampilkan data monitoring melalui dashboard admin.
+  </p>
+  <p>
+    Dari sisi teknis, proyek ini menunjukkan implementasi arsitektur web modern berbasis React dan FastAPI, integrasi PostgreSQL, penggunaan InsightFace untuk face recognition, serta deployment ke Vercel dan VPS.
+  </p>
+
+  <h2>16. Pengembangan Lanjutan</h2>
+  <ul>
+    <li>Menggunakan domain tetap untuk backend agar tidak bergantung pada Ngrok free tunnel.</li>
+    <li>Menambah fitur role koordinator atau petugas lapangan.</li>
+    <li>Menambah export laporan ke PDF/Excel dari dashboard.</li>
+    <li>Menambah peta lokasi laporan dan titik parkir.</li>
+    <li>Melengkapi face encoding untuk seluruh juru parkir aktif.</li>
+    <li>Menambah audit log untuk aktivitas admin.</li>
+    <li>Menambah kompresi dan lifecycle policy untuk arsip foto scan.</li>
+  </ul>
+
+  <div class="footer-note">Akhir dokumen - Laporan Tugas Akhir Semester Proyek AWAS</div>
+</body>
+</html>

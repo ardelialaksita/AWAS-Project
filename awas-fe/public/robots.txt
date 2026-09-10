@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://awas-pwt.vercel.app/sitemap.xml
